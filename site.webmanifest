@@ -1,0 +1,36 @@
+{
+    "name": "Nikos Damalas | Accounting & Tax Services",
+    "short_name": "Nikos Damalas",
+    "icons": [
+        {
+            "src": "Images/favicons/android-chrome-192x192.png",
+            "sizes": "192x192",
+            "type": "image/png"
+        },
+        {
+            "src": "Images/favicons/android-chrome-512x512.png",
+            "sizes": "512x512",
+            "type": "image/png"
+        },
+        {
+            "src": "Images/favicons/favicon-32x32.png",
+            "sizes": "32x32",
+            "type": "image/png"
+        },
+        {
+            "src": "Images/favicons/favicon-16x16.png",
+            "sizes": "16x16",
+            "type": "image/png"
+        },
+        {
+            "src": "Images/favicons/fav.svg",
+            "sizes": "any",
+            "type": "image/svg+xml",
+            "purpose": "any maskable"
+        }
+    ],
+    "theme_color": "#C9A961",
+    "background_color": "#0D0D0D",
+    "display": "standalone",
+    "start_url": "/index.html"
+}

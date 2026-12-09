@@ -1,2 +1,4 @@
-# accounting-firm-site
-Responsive static website for an accounting and tax advisory firm, built with semantic HTML and modern Vanilla CSS.
+# Accounting Office Website
+
+A clean, responsive static website built for an accounting and tax advisory practice using semantic HTML and modern Vanilla CSS.
+

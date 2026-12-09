@@ -1,0 +1,51 @@
+/* ============================================================
+   GREEK LANGUAGE OVERRIDES
+   ============================================================
+   Loaded AFTER style.css on Greek pages only.
+   Adjusts typography weights and sizes for wider Greek characters.
+   ============================================================ */
+
+/* --- Typography weight adjustments ---
+   Greek characters are wider than Latin — reduce weights
+   to prevent visual heaviness and layout overflow. */
+
+h1 {
+    font-weight: var(--font-weight-medium);
+}
+
+nav a {
+    font-weight: var(--font-weight-regular);
+}
+
+nav a:hover {
+    font-weight: var(--font-weight-regular);
+}
+
+.contact-info h2 {
+    margin-bottom: 25px;
+    font-size: clamp(2rem, 4vw, 2rem);
+}
+
+/* --- Hero section — smaller h1 for wider Greek text --- */
+
+.nav-cta {
+    font-weight: var(--font-weight-regular);
+}
+
+.hero h1 {
+    font-size: clamp(2rem, 4vw, 2.3rem);
+}
+
+/* --- Responsive overrides --- */
+
+/* @media (max-width: 1024px) {
+    .hero h1 {
+        font-size: clamp(2rem, 5vw, 2.5rem);
+    }
+} */
+
+/* @media (max-width: 480px) {
+    .hero::before {
+        background-position: center center;
+    }
+} */

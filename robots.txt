@@ -1,0 +1,23 @@
+# robots.txt for Nikos Damalas Accounting Website
+
+# Allow all search engines
+User-agent: *
+Allow: /
+
+# Disallow private/temporary folders
+Disallow: /scratch/
+
+# Specify sitemap location
+Sitemap: https://yourdomain.com/sitemap.xml
+
+# Crawl delay (optional - adjust based on server capacity)
+# Crawl-delay: 1
+
+# Additional rules for specific crawlers (optional)
+# Google
+User-agent: Googlebot
+Allow: /
+
+# Bing
+User-agent: Bingbot
+Allow: /

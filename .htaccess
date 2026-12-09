@@ -1,0 +1,65 @@
+# Enable Rewrite Engine
+RewriteEngine On
+RewriteBase /
+
+# ============================================================
+# LANGUAGE DETECTION & ROOT REDIRECT
+# Auto-detect user's preferred language and redirect accordingly
+# ============================================================
+
+# If accessing root /, check for language preference
+RewriteCond %{REQUEST_URI} ^/$
+RewriteCond %{HTTP:Accept-Language} ^el [NC]
+RewriteRule ^$ /el/ [R=302,L]
+
+# Default: redirect / to /en/ (English default)
+RewriteCond %{REQUEST_URI} ^/$
+RewriteCond %{HTTP:Accept-Language} !^el [NC]
+RewriteRule ^$ /en/ [R=302,L]
+
+# ============================================================
+# 301 PERMANENT REDIRECTS - OLD URLs to NEW STRUCTURE
+# Preserve SEO value from old URLs to new /en/ structure
+# ============================================================
+
+# Redirect old English page URLs to /en/
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^index.html$ /en/index.html [R=301,L]
+RewriteRule ^about.html$ /en/about.html [R=301,L]
+RewriteRule ^services.html$ /en/services.html [R=301,L]
+RewriteRule ^accounting-services.html$ /en/accounting-services.html [R=301,L]
+RewriteRule ^tax-services.html$ /en/tax-services.html [R=301,L]
+RewriteRule ^advisory-services.html$ /en/advisory-services.html [R=301,L]
+RewriteRule ^blog.html$ /en/blog.html [R=301,L]
+RewriteRule ^contact.html$ /en/contact.html [R=301,L]
+RewriteRule ^my-template.html$ /en/my-template.html [R=301,L]
+
+# Redirect old Greek folder URLs to /el/
+RewriteRule ^Greek/(.*)$ /el/$1 [R=301,L]
+
+# ============================================================
+# Caching Configuration
+# ============================================================
+<IfModule mod_expires.c>
+    ExpiresActive On
+    
+    # Images with hashes are immutable
+    <FilesMatch "\.[a-f0-9]{8}\.(webp|png|jpg|jpeg|svg|ico)$">
+        ExpiresDefault "access plus 1 year"
+        Header set Cache-Control "public, max-age=31536000, immutable"
+    </FilesMatch>
+
+    # Standard assets (short cache or use ETag)
+    ExpiresByType text/css "access plus 1 week"
+    ExpiresByType application/javascript "access plus 1 week"
+    ExpiresByType image/x-icon "access plus 1 month"
+</IfModule>
+
+<IfModule mod_headers.c>
+    # Disable ETag for hashed files as the filename itself is the validator
+    <FilesMatch "\.[a-f0-9]{8}\.">
+        Header unset ETag
+    </FilesMatch>
+    FileETag None
+</IfModule>
